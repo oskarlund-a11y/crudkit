@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- A record of a type whose primary key is a plain integer (a project's own user model given a
+  `TYPE_ID`, say `USR`) can be opened by its CK-ID, `/api/v1/USR/USR27/`, as well as by its
+  number. Previously only the number worked, so the SPA, which looks a linked record up by its
+  CK-ID, showed a filter on such a field (e.g. an owner) as invalid: "No owner USR27".
+
 ## 0.12.0 (2026-11-30)
 
 - New `crudkit_skill` management command: writes a skill for coding agents (Claude Code and

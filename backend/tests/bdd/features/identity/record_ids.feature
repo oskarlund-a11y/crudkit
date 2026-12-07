@@ -73,3 +73,17 @@ Feature: Record IDs
     And an urgent comment "Server down" on the ticket "Outage"
     When an urgent comment is looked up by the number of "Server down" with the letters of a ticket
     Then the lookup is refused with "Expected a COM ID, got TIC"
+
+  Scenario: A record type numbered with plain numbers can be opened by its ID
+    Given an office "Copenhagen"
+    When Alice opens the ID of "Copenhagen" as an office
+    Then the record shown is "Copenhagen"
+
+  Scenario: A record type numbered with plain numbers can be opened by its number
+    Given an office "Copenhagen"
+    When Alice opens "Copenhagen" by its number
+    Then the record shown is "Copenhagen"
+
+  Scenario: Opening another type's ID as a record type numbered with plain numbers finds nothing
+    When Alice opens the ID of "Billing" as an office
+    Then it is not found

@@ -234,7 +234,8 @@ def record_shown(world, label):
     assert world.response.status_code == 200, (world.response.status_code, world.response.content)
     data = world.response.data
     assert data["label"] == label, data["label"]
-    assert parse_ck_id(data["id"])[1] == world.number(label), data["id"]
+    number = data["id"] if isinstance(data["id"], int) else parse_ck_id(data["id"])[1]
+    assert number == world.number(label), data["id"]
 
 
 @then(phrase('"{label:Q}" is shown with the ID "{letters:Q}" followed by its number'))

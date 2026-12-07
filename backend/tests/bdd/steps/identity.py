@@ -9,6 +9,7 @@ Phrases this area adds:
 - `When the reminders pointing at the ID of "Acme" are looked up` / `... at the number of "Acme" ...`
 - `Then the lookup finds "Acme"` / `Then the lookup finds nothing`
 - `Then the lookup is refused with "Expected a CUS ID, got TOP"`
+- `Given an office "Copenhagen"`: a record type numbered with plain numbers, like a project's own user model
 - `Given the record type topic declares the letters "top"` / `Given the record type topic declares no letters`
 - `When the record types are checked` / `When a new record of that type is made`
 - `Then the record type check passes` / `Then the record type check fails with "crudkit.E001" saying "..."`
@@ -27,6 +28,12 @@ from crudkit.checks import (
 )
 from crudkit.models import get_ck_id
 from tests.bdd.world import phrase
+from tests.testapp.models import Office
+
+
+@given(phrase('an office "{label:Q}"'))
+def an_office(world, label):
+    world.add(label, Office.objects.create(name=label))
 
 
 def _look_up(world, model, **lookup):

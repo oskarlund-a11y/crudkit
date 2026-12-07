@@ -29,7 +29,7 @@ from crudkit.authorization import (
     has_action_permission,
     has_model_permission,
 )
-from crudkit.models import BaseCrudKitModel, ChangeLog, ck_id_regex, get_feed_entry
+from crudkit.models import BaseCrudKitModel, ChangeLog, ck_id_regex, get_feed_entry, parse_ck_id
 from crudkit.utils import get_model_types
 from crudkit_api import imports
 from crudkit_api.metadata import build_model_metadata
@@ -107,6 +107,18 @@ class GenericViewSet(AuditedViewMixin, viewsets.ModelViewSet):
         queryset = super().get_queryset()
         action = get_permission_action(self.request.method, getattr(self, "action", None))
         return get_authorized_queryset(self.request.user, queryset, action)
+
+    def get_object(self):
+        # A type whose primary key is a plain integer (a project's own user
+        # model) is still linked to by CK-ID, e.g. by the SPA's filter labels.
+        # Its own letters are dropped; a CrudKitIDField takes the number too.
+        lookup = self.lookup_url_kwarg or self.lookup_field
+        value = self.kwargs.get(lookup)
+        if self.queryset is not None and isinstance(value, str) and ck_id_regex.fullmatch(value):
+            type_id, pk = parse_ck_id(value)
+            if type_id == self.queryset.model.TYPE_ID:
+                self.kwargs[lookup] = str(pk)
+        return super().get_object()
 
     def filter_queryset(self, queryset):
         queryset = super().filter_queryset(queryset)

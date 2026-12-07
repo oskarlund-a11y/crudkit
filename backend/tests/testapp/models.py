@@ -214,3 +214,20 @@ class Deal(BaseCrudKitModel):
             ),
             "ticket": DependentField(match={"customer": "customer"}),
         }
+
+
+class Office(models.Model):
+    """A record type that is not a BaseCrudKitModel and keeps a plain integer
+    primary key, like a project's own user model given a TYPE_ID."""
+
+    TYPE_ID = "OFF"
+
+    name = models.CharField(max_length=255)
+
+    objects = models.Manager()
+
+    class Meta:
+        ordering: ClassVar[list] = ["id"]
+
+    def __str__(self):
+        return self.name
